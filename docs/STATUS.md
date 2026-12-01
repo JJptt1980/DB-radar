@@ -18,7 +18,7 @@
   - README 加「問題回報」：有問題到 JJptt FB 粉專反應（2026-11-24）。
 - 現在的階段：使用者 2026-11-20 宣布這個 PWA 版本告一段落；之後只修實測回報的問題、調參數（SPEC 4.5）。
 - 之後想做可上架的 App，會另開新專案（放在 `~/Projects/` 底下），不在這個 repo 裡改。
-- 2026-12-01 換新圖示（總機選的 Muse 版）：PWA 圖示（manifest 192／512／maskable、apple-touch-icon）換成 ~/Projects/app-icons/batch4/out 的新圖；瀏覽器分頁圖示由 favicon.svg 改成 favicon.png。舊的 scripts/make-icons.mjs 與 npm run icons 已拿掉，避免再產生舊圖示蓋掉新圖。
+- 2026-12-01 換新圖示（使用者改選的 Gemini 版）：PWA 圖示（manifest 192／512／maskable、apple-touch-icon）換成 ~/Projects/app-icons/batch4/out 的新圖；瀏覽器分頁圖示由 favicon.svg 改成 favicon.png。舊的 scripts/make-icons.mjs 與 npm run icons 已拿掉，避免再產生舊圖示蓋掉新圖。
 
 ## 已定案的決定
 
