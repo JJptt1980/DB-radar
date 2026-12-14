@@ -1,0 +1,1 @@
+var e=`/DB-radar/assets/roads-Wo-BwyT4.bin`;export{e as default};

@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>順路888｜開車用的測速提醒、門牌單雙號、附近雷達</title>
+<meta name="description" content="順路888 是免費的開車小幫手：測速照相、區間測速、科技執法提醒，平面道路門牌單雙號，國道下三個交流道，雷達找加油站、充電站、公廁、美食。不用註冊，資料只存在你的手機。">
+<meta name="theme-color" content="#0b1210">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="順路888">
+<meta property="og:title" content="順路888｜開車時，該知道的一眼就看到">
+<meta property="og:description" content="測速提醒、門牌單雙號、國道交流道、附近加油站美食。免費、不用註冊。">
+<meta property="og:url" content="https://jjptt1980.github.io/DB-radar/landing/">
+<meta property="og:image" content="https://jjptt1980.github.io/DB-radar/landing/car-freeway.jpg">
+<meta property="og:locale" content="zh_TW">
+<style>
+/* 順路888 介紹頁（12-14，版面參考 MetaPulse 介紹頁：大標、分段、真實畫面、隱私、收尾按鈕）。配色跟 App 一樣：夜路黑底＋綠色 */
+@font-face{font-family:"JJ Sans";src:url(../fonts/jj-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"JJ Sans";src:url(../fonts/jj-sans-700.woff2) format("woff2");font-weight:700 900;font-display:swap}
+:root{--bg:#0b1210;--card:#141c19;--cream:#101815;--tx:#eef3ef;--mu:rgba(255,255,255,.86);--ln:#24302b;--ac:#34c759;--ac-soft:rgba(52,199,89,.16);--warn:#ffcc00;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 14px 34px rgba(0,0,0,.4);--max:1120px;--font:"JJ Sans",system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 var(--font);overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--ac)}
+h1,h2,h3{line-height:1.25;margin:0}
+p{margin:0}
+h1,h2,.lead{text-wrap:balance}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--ac);margin-bottom:16px}
+.sec{padding:80px 0}
+.sec h2{font-size:clamp(26px,5.6vw,40px);font-weight:900}
+.lead{font-size:17px;color:var(--mu);margin-top:16px;max-width:620px}
+.cream{background:var(--cream)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font:700 16px/1 var(--font);text-decoration:none;border:1.5px solid transparent;white-space:nowrap;transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:var(--ac);color:#04140a}
+.btn.pri:hover{box-shadow:0 0 0 4px var(--ac-soft)}
+.btn.ghost{color:var(--tx);border-color:var(--ln)}
+.btn.ghost:hover{border-color:var(--ac);color:var(--ac)}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;color:var(--tx);text-decoration:none}
+.brand img{width:30px;height:30px;border-radius:8px}
+.top .btn{min-height:40px;padding:0 14px;font-size:14px}
+.top-btns{display:flex;gap:8px}
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s!important}.d2{transition-delay:.16s!important}.d3{transition-delay:.24s!important}
+/* Hero */
+.hero{padding:48px 0 64px}
+.hero .wrap{display:grid;gap:32px}
+.hero h1{font-size:clamp(34px,9vw,60px);font-weight:900}
+.hero h1 b{color:var(--ac)}
+.hero .sub{font-size:clamp(18px,4.4vw,22px);font-weight:700;margin-top:16px}
+.hero .aux{color:var(--mu);margin-top:16px;max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:16px;margin-top:24px}
+.more{display:inline-block;margin-top:16px;color:var(--mu);font-size:15px;text-decoration:none}
+.shot{border-radius:20px;box-shadow:var(--shadow);border:1px solid var(--ln);background:#000}
+.cap{font-size:14px;color:var(--mu);margin-top:8px;text-align:center}
+@media (min-width:760px){.hero .wrap{grid-template-columns:1fr 1.15fr;align-items:center}}
+/* 痛點 */
+.pain ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:8px;max-width:560px}
+.pain li{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:16px;display:flex;gap:16px;align-items:center;font-weight:700}
+.pain li span{width:28px;height:28px;flex:0 0 28px;border-radius:50%;background:var(--ln);color:var(--mu);display:grid;place-items:center;font-size:14px}
+.pain .close{font-size:clamp(19px,4.6vw,24px);font-weight:900;margin-top:32px}
+.pain .close b{color:var(--ac)}
+/* 功能 */
+.feat{display:grid;gap:48px;margin-top:40px}
+.f{display:grid;gap:32px;align-items:center}
+.f h3{font-size:clamp(21px,4.6vw,28px);font-weight:900}
+.fic{width:48px;height:48px;mix-blend-mode:screen;margin-bottom:8px}
+.f p{color:var(--mu);margin-top:8px;font-size:16px}
+.f ul{margin:16px 0 0;padding-left:1.2em;color:var(--tx)}
+.f li{margin:8px 0;color:var(--mu)}
+.f li b{color:var(--tx)}
+/* 小字加一點字重（JJ Sans 只有 400／700，用很細的描邊補）：12-14 評審第二輪 */
+.lead,.aux,.f p,.f li,.p-item p,.two p,.steps span,.qr span,.cap,.more,footer{-webkit-text-stroke:.25px currentColor}
+.f .tag{display:inline-block;font-size:12px;font-weight:700;color:var(--warn);border:1px solid rgba(255,204,0,.4);border-radius:999px;padding:2px 8px;margin-bottom:8px}
+.f .narrow{max-width:360px;margin:0 auto}
+@media (min-width:760px){.f{grid-template-columns:1.2fr 1fr}.f.rev .pic{order:2}}
+/* 隱私 */
+.p-grid{display:grid;gap:16px;margin-top:32px}
+.p-item{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:16px 16px 24px;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+.p-item h3{font-size:17px;font-weight:900}
+.p-item p{color:var(--mu);margin-top:8px;font-size:15px}
+@media (min-width:760px){.p-grid{grid-template-columns:repeat(4,1fr)}}
+/* 怎麼開始 */
+.steps{list-style:none;padding:0;margin:40px 0 0;display:grid;gap:16px;counter-reset:s}
+.steps li{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:16px 16px 16px 64px;position:relative;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--ac);color:#04140a;font-weight:900;display:grid;place-items:center}
+.steps b{display:block;font-size:17px}
+.steps span{color:var(--mu);font-size:15px}
+.qr{display:flex;align-items:center;gap:16px;margin-top:16px}
+.qr img{background:#fff;border-radius:8px;padding:4px;flex:none}
+.qr span{color:var(--mu);font-size:15px;line-height:1.6}
+.two{display:grid;gap:16px;margin-top:32px}
+.two .box{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:24px}
+.two h3{font-size:19px;font-weight:900}
+.two p{color:var(--mu);margin-top:8px;font-size:15px}
+.two .btn{margin-top:16px}
+@media (min-width:760px){.two{grid-template-columns:1fr 1fr}}
+/* 收尾 */
+.end{padding:88px 0;text-align:center}
+.end-link{margin-top:24px;font-size:16px}
+.end-link a{text-decoration:none}
+.end h2{font-size:clamp(26px,6vw,42px);font-weight:900}
+.end .cta{justify-content:center}
+footer{border-top:1px solid var(--ln);padding:32px 0 calc(32px + env(safe-area-inset-bottom));color:var(--mu);font-size:14px}
+footer ul{margin:8px 0 16px;padding-left:1.2em}
+footer .legal{display:flex;flex-wrap:wrap;gap:16px}
+footer a{color:var(--mu)}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}.btn,.btn:hover{transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#main"><img src="../icon-192.png" alt="" width="30" height="30">順路888</a>
+    <div class="top-btns">
+      <a class="btn pri" href="https://github.com/JJptt1980/hotspot-radar-beta/releases/latest/download/hotspot-radar.apk">Android 版</a>
+      <a class="btn ghost" href="../">網頁版</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1 class="reveal">開車時，<br>該知道的<b>一眼</b><br>就看到。</h1>
+      <p class="sub reveal d1">測速提醒、門牌單雙號、國道交流道、附近的加油站和美食。</p>
+      <p class="aux reveal d2">手機放在架子上，順路888 幫你盯著前面的路。免費、不用註冊，Android 和網頁版都能用。</p>
+      <div class="cta reveal d3">
+        <a class="btn pri" href="https://github.com/JJptt1980/hotspot-radar-beta/releases/latest/download/hotspot-radar.apk">下載 Android 版</a>
+        <a class="btn ghost" href="../">打開網頁版</a>
+      </div>
+      <a class="more reveal d3" href="#feat">往下看能做什麼 ↓</a>
+    </div>
+    <figure class="reveal d2" style="margin:0">
+      <img class="shot" src="car-freeway.jpg" width="800" height="369" alt="順路888 車機畫面：國道 1 號時速 101、速限 100，右邊列出三義 7.2 公里、泰安服務區 16 公里、后里 17 公里" fetchpriority="high">
+      <figcaption class="cap">車機畫面：左邊是路況動畫，右邊是時速、速限和接下來的交流道</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec cream pain">
+  <div class="wrap">
+    <span class="eyebrow reveal">開車常遇到</span>
+    <h2 class="reveal">這些時候，最需要有人提醒。</h2>
+    <ul>
+      <li class="reveal"><span>1</span>看到測速照相時已經來不及減速</li>
+      <li class="reveal d1"><span>2</span>找地址時，門牌在左邊還是右邊？</li>
+      <li class="reveal d2"><span>3</span>國道上不知道下一個交流道還有多遠</li>
+      <li class="reveal d3"><span>4</span>想加油、充電、上廁所，附近哪裡有？</li>
+    </ul>
+    <p class="close reveal">與其邊開邊找，<br>不如讓手機<b>先幫你看好</b>。</p>
+  </div>
+</section>
+
+<section class="sec" id="feat">
+  <div class="wrap">
+    <span class="eyebrow reveal">能做什麼</span>
+    <h2 class="reveal">開車要的，都在同一個畫面。</h2>
+    <div class="feat">
+      <div class="f">
+        <img class="shot pic reveal" src="car-cam.jpg" width="800" height="370" loading="lazy" alt="測速照相提醒：前方 160 公尺測速，畫面跳出「減速，請減到 50」">
+        <div class="reveal d1">
+          <img class="fic" src="ic-cam.png" width="48" height="48" alt=""><h3>測速提醒，提早告訴你</h3>
+          <p>前方有測速照相、區間測速、科技執法時先提醒；超速時跳出大字，加上語音「超速，請減速」。</p>
+          <ul><li>測速資料來自政府開放資料，App 會自動更新</li><li>區間測速會算平均速度</li><li>沒超速可以設定安靜不出聲</li></ul>
+        </div>
+      </div>
+      <div class="f rev">
+        <img class="shot pic reveal" src="car-freeway.jpg" width="800" height="369" loading="lazy" alt="國道畫面：右邊列出接下來的交流道和服務區距離">
+        <div class="reveal d1">
+          <img class="fic" src="ic-freeway.png" width="48" height="48" alt=""><h3>國道：下三個交流道一次列出</h3>
+          <p>開上國道，右邊自動列出接下來的交流道、服務區還有幾公里，該下的那個不會錯過。</p>
+        </div>
+      </div>
+      <div class="f">
+        <div class="pic reveal"><img class="shot narrow" src="radar.jpg?v=2" width="780" height="780" loading="lazy" alt="雷達畫面：台北車站附近的地點標在圓形雷達上"></div>
+        <div class="reveal d1">
+          <img class="fic" src="ic-radar.png" width="48" height="48" alt=""><h3>雷達：附近有什麼，一看就知道</h3>
+          <p>以你為中心的圓形雷達，附近的地點照方向和距離標上去，不用看地圖也知道在哪一邊、有多遠。</p>
+          <ul>
+            <li>九種可以切換：一般熱點、加油站、公廁、充電站、自助洗車、景點、得來速、美食、你的收藏</li>
+            <li>長按雷達就能換種類；開車時在車機畫面長按往上滑，放開就換，還會念出現在看的是哪一類，眼睛不用離開路面</li>
+            <li>充電站可以只看你能充的接頭和品牌，不會跑錯站</li>
+            <li>開車時也能用：車機畫面左邊就是同一個雷達</li>
+          </ul>
+        </div>
+      </div>
+      <div class="f rev">
+        <div class="pic reveal"><img class="shot" src="scouter.jpg?v=4" width="850" height="540" loading="lazy" alt="史考特模式：前方道路變成綠色螢幕，框住前面那台車、顯示戰鬥力和距離"></div>
+        <div class="reveal d1">
+          <span class="tag">史考特模式</span>
+          <img class="fic" src="ic-scouter.png" width="48" height="48" alt=""><h3>把手機鏡頭變成戰鬥力探測器</h3>
+          <p>點車機畫面的鏡頭鈕，左邊的雷達換成手機鏡頭看到的前方路況，變成復古的綠色螢幕。看到東西就鎖定、估距離、算戰鬥力，開車多一點樂趣，也多一雙眼睛。</p>
+          <ul>
+            <li><b>認得出來</b>：車、貨車、公車、機車、腳踏車、行人，連飛機和鳥都算「飛行物」；什麼都沒有時，會鎖畫面裡最明顯的「不明物體」</li>
+            <li><b>鎖定</b>：四個箭頭閃著飛過去貼住目標，沿著它的形狀描一圈黃色光邊</li>
+            <li><b>估距離</b>：照車子的寬度估前車有幾公尺</li>
+            <li><b>車距提醒</b>：時速 20 以上、同車道的前車不到 2.5 秒車程，就叮一聲、畫面變紅</li>
+            <li><b>戰鬥力</b>：越危險越高（車距越近、前車越快），機車、公車、聯結車還有加成；超過 20000 就爆表，鏡片裂開、黑畫面「重新開機中…」</li>
+            <li><b>回家箭頭</b>：開著「回家」時，鏡片邊緣有藍色房子箭頭指出家的方向和距離</li>
+            <li><b>看得清楚</b>：自動調亮度；長按左邊的旋鈕上下拖，可以調綠色深淺</li>
+            <li><b>隱私</b>：辨識只在手機裡做，不錄影、不存檔、不上網</li>
+          </ul>
+        </div>
+      </div>
+      <div class="f">
+        <div class="pic reveal"><img class="shot narrow" src="settings.jpg" width="390" height="844" loading="lazy" alt="設定頁：雷達、車機模式、App 更新與資料、外觀四個分組"></div>
+        <div class="reveal d1">
+          <span class="tag">門牌單雙號</span>
+          <img class="fic" src="ic-addr.png" width="48" height="48" alt=""><h3>平面道路：門牌單號在哪一邊</h3>
+          <p>在一般道路上，車機畫面右邊一直顯示左右兩邊的門牌是單號還是雙號，找地址不用再瞇眼看。第一次用要先在設定裡下載門牌包（約 30 MB）。</p>
+          <p>設定頁照 iPhone 設定的樣子排，要改提醒、聲音、深淺色都很好找。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec cream">
+  <div class="wrap">
+    <span class="eyebrow reveal">隱私</span>
+    <h2 class="reveal">不用註冊，<br>資料只存在你的手機。</h2>
+    <p class="lead reveal d1">順路888 沒有自己的伺服器，你開過哪裡、收藏了什麼，都只留在你的手機上。</p>
+    <div class="p-grid">
+      <div class="p-item reveal"><h3>沒有伺服器</h3><p>位置和記錄只存在手機裡。</p></div>
+      <div class="p-item reveal d1"><h3>不用帳號</h3><p>打開就能用，不用註冊或登入。</p></div>
+      <div class="p-item reveal d2"><h3>沒有廣告</h3><p>畫面裡沒有廣告，也沒有追蹤程式。</p></div>
+      <div class="p-item reveal d3"><h3>公開資料</h3><p>測速、科技執法來自政府開放資料；地點和門牌來自 OpenStreetMap 等公開來源。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <span class="eyebrow reveal">怎麼開始</span>
+    <h2 class="reveal">三步就能上路。</h2>
+    <ol class="steps">
+      <li class="reveal"><b>安裝 App 或打開網頁版</b><span>iPhone 直接用網頁版</span></li>
+      <li class="reveal d1"><b>允許使用位置</b><span>選「使用 App 時允許」</span></li>
+      <li class="reveal d2"><b>開車時點「車機」</b><span>手機放上架子，點下方「車機」</span></li>
+    </ol>
+    <div class="two">
+      <div class="box reveal">
+        <h3>Android 版</h3>
+        <p>功能最完整，有新版會自己提醒更新。</p>
+        <a class="btn pri" href="https://github.com/JJptt1980/hotspot-radar-beta/releases/latest/download/hotspot-radar.apk">下載 APK</a>
+        <p style="font-size:13px">手機若說「不允許安裝不明應用程式」，到設定把下載用的 App（例如 Chrome）打開「允許安裝」。</p>
+      </div>
+      <div class="box reveal d1">
+        <h3>網頁版（iPhone 也能用）</h3>
+        <p>不用安裝，打開就能用。iPhone 用 Safari 打開，按「分享 → 加入主畫面」，之後就像 App 一樣從桌面開。網頁版要讓畫面開著才會提醒。</p>
+        <a class="btn ghost" href="../">打開網頁版</a>
+        <div class="qr"><img src="qr-web.svg" width="96" height="96" alt="網頁版的 QR code，掃了直接打開 jjptt1980.github.io/DB-radar"><span>在電腦上看這頁？<br>用手機相機掃這個，<br>直接打開網頁版</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <h2 class="reveal">路交給你，<br>提醒交給順路888。</h2>
+    <p class="end-link reveal d1"><a href="https://www.facebook.com/1466948699840024" target="_blank" rel="noopener">有問題或建議？到 JJptt 粉專告訴我們 →</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>行車安全</b>
+    <ul>
+      <li>測速、限速資訊僅供參考，請依現場標誌和實際路況行駛。</li>
+      <li>開車時請把手機固定在手機架上，不要邊開邊操作。</li>
+    </ul>
+    <div class="legal">
+      <a href="https://www.facebook.com/1466948699840024" target="_blank" rel="noopener">問題回報（JJptt 粉專）</a>
+      <span>© 順路888</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// 捲到才淡入；不支援就直接顯示
+(function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver'in window)){els.forEach(function(e){e.classList.add('in')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)})})();
+</script>
+</body>
+</html>
