@@ -1,0 +1,35 @@
+/* 順路888 新介紹頁：沿用 MetaPulse 的版面和配色，這裡只放這一頁多的東西 */
+.phone-map{position:relative;width:min(78vw,320px);margin:0 auto;border-radius:44px;padding:10px;background:#1b211e;box-shadow:0 30px 60px rgba(0,0,0,.2)}
+.phone-map .scr{position:relative;border-radius:35px;overflow:hidden}
+.phone-map .scr>img:first-child{width:100%;display:block;aspect-ratio:5/8;object-fit:cover;object-position:top}
+.phone-map .box{position:absolute;left:4%;top:13%;width:66%;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+.phone-map figcaption,.boxshot figcaption{text-align:center;font-size:13px;color:var(--mu);margin-top:12px}
+figure{margin:0}
+.feat{display:grid;gap:32px;align-items:center}
+.feat .pts{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.feat .pts li{color:var(--mu)}
+.feat .pts b{color:var(--tx);display:block;background:none;padding:0;border-radius:0}
+.shot img{width:100%;border-radius:24px;box-shadow:var(--shadow)}
+.boxshot{background:url(map.jpg) center 62%/cover;border-radius:24px;padding:52px 20px;box-shadow:var(--shadow)}
+.boxshot img{width:min(100%,360px);margin:0 auto;filter:drop-shadow(0 8px 18px rgba(0,0,0,.35))}
+.boxwrap figcaption{text-align:center;font-size:13px;color:var(--mu);margin-top:10px}
+.wide img{border-radius:20px;box-shadow:var(--shadow)}
+.vs{width:100%;border-collapse:collapse;margin-top:28px;background:var(--card);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.vs th,.vs td{padding:14px 12px;border-bottom:1px solid var(--ln);text-align:center;font-size:16px}
+.vs th:first-child,.vs td:first-child{text-align:left}
+.vs tr:last-child td{border-bottom:0}
+.vs .yes{color:var(--ac);font-weight:700}
+.steps{list-style:none;counter-reset:s;padding:0;margin:32px 0 0;display:grid;gap:16px}
+.steps li{counter-increment:s;position:relative;background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:18px 18px 18px 66px}
+.steps li::before{content:counter(s);position:absolute;left:18px;top:18px;width:32px;height:32px;border-radius:50%;background:var(--ac);color:var(--cream);display:grid;place-items:center;font-weight:700}
+.steps b{display:block;font-size:18px}.steps span{color:var(--mu)}
+.top:not(.btns-on) .top-btns{visibility:hidden}
+.small-note{font-size:14px;color:var(--mu);margin-top:16px}
+@media (min-width:820px){.feat{grid-template-columns:1fr 1fr;gap:64px}.feat.rev>:first-child{order:2}.steps{grid-template-columns:1fr 1fr}.sec{padding:76px 0}.hero{padding:48px 0 64px}}
+.boxwrap figcaption,.wide figcaption,.phone-map+figcaption{font-size:15px;color:var(--tx);opacity:.8;margin-top:8px}
+.vs small{display:block;font-size:13px;font-weight:400;color:var(--mu)}
+.vs td{vertical-align:middle}.vs td:not(:first-child):not(.yes){color:var(--mu)}
+.steps span{font-size:16px}
+.health{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:18px 20px;line-height:1.8;margin-top:24px}
+.health b{display:block;margin-bottom:4px}.health ul{margin:0;padding-left:18px}
+.wide img{width:min(100%,420px);margin:0 auto}

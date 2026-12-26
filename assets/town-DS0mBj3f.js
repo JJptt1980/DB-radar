@@ -1,0 +1,1 @@
+var e=`/DB-radar/assets/town-uhHXpU6Y.bin`;export{e as default};
